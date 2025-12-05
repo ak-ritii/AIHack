@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Intelligent Document Screening Solution</title>
+    <link rel="stylesheet" href="/static/style.css">
+<script src="/static/script.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 IDSS - Document Tampering Detector</h1>
+
+        <form id="analysis-form" method="POST" enctype="multipart/form-data">
+            <h2>1. Select Analysis Mode</h2>
+            <div class="mode-selector">
+                <input type="radio" id="mode-single" name="mode" value="single" checked>
+                <label for="mode-single">Mode 1: Single Document (Blind Forensic)</label>
+                <input type="radio" id="mode-comparative" name="mode" value="comparative">
+                <label for="mode-comparative">Mode 2: Comparative (Gold vs. Suspect)</label>
+            </div>
+
+            <h2>2. Upload Documents</h2>
+            <div class="upload-area">
+                <div class="file-group">
+                    <label for="document">Suspect Document (Required):</label>
+                    <input type="file" id="document" name="document" accept=".pdf,.png,.jpg,.jpeg" required>
+                </div>
+                <div class="file-group" id="gold-upload-group" style="display:none;">
+                    <label for="gold_document">Gold Document (for Comparison):</label>
+                    <input type="file" id="gold_document" name="gold_document" accept=".pdf,.png,.jpg,.jpeg">
+                </div>
+            </div>
+
+            <button type="submit">Analyze Document(s)</button>
+            <div id="loading-spinner" class="spinner" style="display:none;"></div>
+        </form>
+
+        <div id="results-container" class="results-box" style="display:none;">
+            <h2>✅ Analysis Results</h2>
+            <p><strong>Classification:</strong> <span id="result-classification"></span></p>
+            <p><strong>Authenticity Score:</strong> <span id="result-score"></span> / 100</p>
+            <p><strong>Rationale:</strong> <span id="result-rationale"></span></p>
+            
+            <h3 class="visual-heading">Visual Proof of Tampering:</h3>
+            <img id="result-visual" src="" alt="Visual analysis map" style="width:100%; max-width: 800px;">
+        </div>
+
+        <div id="error-message" class="error-box" style="display:none;"></div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
